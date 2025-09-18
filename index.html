@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <!-- Define a codificação de caracteres para a página -->
+    <meta charset="UTF-8">
+    <!-- Configura a viewport para garantir que a página seja responsiva em dispositivos móveis -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Título que aparece na aba do navegador -->
+    <title>Estilo Livre</title>
+
+    <!-- Links para arquivos CSS e bibliotecas externas -->
+    <!-- Estilo personalizado do site (arquivo local) -->
+    <link rel="stylesheet" href="css/style.css">
+    <!-- Importa a biblioteca de ícones Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+    <!-- Importa o arquivo CSS do Bootstrap 5.3 para os estilos base -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" xintegrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+</head>
+<!-- O corpo da página, com a classe 'text-white' para definir a cor do texto padrão -->
+<body class="text-white">
+
+    <!-- Seção do cabeçalho do site -->
+    <header class="bg-black text-center py-5">
+        <h1>Estilo Livre</h1>
+    </header>
+
+    <!-- Barra de navegação principal -->
+    <nav class="navbar navbar-expand-lg bg-black" data-bs-theme="dark">
+        <div class="container-fluid d-flex justify-content-center">
+            <!-- Botão de "hambúrguer" para telas pequenas (mobile) -->
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon text-white"></span>
+            </button>
+            <!-- Conteúdo da barra de navegação, que é recolhido em telas pequenas -->
+            <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                <!-- Lista de links de navegação -->
+                <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link text-white active" aria-current="page" href="#home">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-white" href="#about">Sobre Nós</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-white" href="#service">Serviços</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-white" href="#testimonial">Depoimentos</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-white" href="#contact">Contato</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Conteúdo principal da página -->
+    <main class="py-4">
+        <!-- Seção de "Home" ou Introdução -->
+        <section id="home" class="pb-4 px-5 border-bottom border-black">
+            <!-- Card com imagem e texto -->
+            <div class="card border border-0 bg-transparent text-white">
+                <div class="row g-0">
+                    <!-- Coluna para a imagem -->
+                    <div class="col-md-4 px-5">
+                        <img src="img/barbearia_logo.png" class="img-fluid rounded-start" style="width: 350px;" alt="...">
+                    </div>
+                    <!-- Coluna para o texto e o botão -->
+                    <div class="col-md-8 my-5 py-5">
+                        <div class="card-body">
+                            <h2 class="card-title">O lugar para grandes homens</h2>
+                            <p class="card-text">No Estilo Livre oferecemos mais que cabelo, barba e bigode. Aqui você encontra e faz amigos enquanto relaxa e recebe um atendimento personalizado com profissionais altamente qualificados.</p>
+                            <button type="button" class="btn bg-black text-white btn-lg">Reservar Horário</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Seção de "Sobre Nós" -->
+        <section id="about" class="container-fluid">
+            <h2 class="text-center py-4">Quem somos?</h2>
+            <div class="row">
+                <!-- Card 1: Maior Barbearia da América Latina -->
+                <div class="col-sm-4 mb-3 mb-sm-0">
+                    <div class="card bg-black">
+                        <div class="card-body text-white d-flex align-items-center flex-column justify-content-center" style="height: 200px;">
+                            <i class="fs-1 bi bi-calendar2-week-fill"></i>
+                            <h5 class="card-title text-center">A MAIOR BARBEARIA DA AMÉRICA LATINA</h5>
+                            <p class="card-text"><small class="text-white-50">AGOSTO DE 2005</small></p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Card 2: Clientes Atendidos -->
+                <div class="col-sm-4 mb-3 mb-sm-0">
+                    <div class="card bg-black">
+                        <div class="card-body text-white d-flex align-items-center flex-column justify-content-center" style="height: 200px;">
+                            <i class="fs-1 bi bi-person-fill"></i>
+                            <h5 class="card-title text-center">+ DE 3 MILHÕES DE CLIENTES ATENDIDOS</h5>
+                        </div>
+                    </div>
+                </div>
+                <!-- Card 3: Unidades Comercializadas -->
+                <div class="col-sm-4">
+                    <div class="card bg-black">
+                    <div class="card-body text-white d-flex align-items-center flex-column justify-content-center" style="height: 200px;">
+                        <i class="fs-1 bi bi-house-door-fill d-flex flex-column align-items-center"></i>
+                        <h5 class="card-title text-center">40 UNIDADES COMERCIALIZADAS</h5>
+                    </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Seção de "Serviços" -->
+        <section id="service" class="container-fluid py-4">
+            <h2 class="text-center py-4 border-bottom border-black border-2 w-50 mx-auto">O que oferecemos?</h2>
+            <p class="text-center py-5">Confira os serviços disponíveis.</p>
+
+            <div class="container-fluid text-center">
+                <!-- Linha do grid para os cards de serviço -->
+                <div class="row row-cols-2 justify-content-md-center gap-2">
+                    <!-- Cards individuais de serviço. Cada div representa um serviço. -->
+                    <!-- Colunas responsivas para diferentes tamanhos de tela -->
+                    <div class="col-12 col-sm-12 col-lg-5 col-xxl-3">
+                        <div class="card border-2 border-white text-bg-dark">
+                            <!-- Imagem do serviço -->
+                            <img src="img/corte.png" class="card-img img-filter" alt="...">
+                            <!-- Overlay sobre a imagem com título e descrição -->
+                            <div class="card-img-overlay d-flex flex-column justify-content-center">
+                                <h3 class="card-title">Corte</h3>
+                                <p class="card-text">Feito com base na estética e harmonia adequada para o formato do seu rosto.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Repete a estrutura de card para os demais serviços (Barba, Máquina, etc.) -->
+                    <div class="col-12 col-sm-12 col-lg-5 col-xxl-3">
+                        <div class="card border-2 border-white text-bg-dark">
+                            <img src="img/barba.png" class="card-img img-filter" alt="...">
+                            <div class="card-img-overlay d-flex flex-column justify-content-center">
+                                <h3 class="card-title">Barba</h3>
+                                <p class="card-text">O tratamento que sua barba merece, feito com navalha e produtos que hidratam os pelos do rosto.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-sm-12 col-lg-5 col-xxl-3">
+                        <div class="card border-2 border-white text-bg-dark">
+                            <img src="img/maquina.png" class="card-img img-filter" alt="...">
+                            <div class="card-img-overlay d-flex flex-column justify-content-center">
+                                <h3 class="card-title">Máquina</h3>
+                                <p class="card-text">Cortes com apenas a máquina de cabelo, neste serviço o uso de pentes varia conforme o serviço realizado.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-sm-12 col-lg-5 col-xxl-3">
+                        <div class="card border-2 border-white text-bg-dark">
+                            <img src="img/progressiva.png" class="card-img img-filter" alt="...">
+                            <div class="card-img-overlay d-flex flex-column justify-content-center">
+                                <h3 class="card-title">Escova Progressiva</h3>
+                                <p class="card-text">A escova progressiva é um procedimento químico que alisa os cabelos gradativamente.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-sm-12 col-lg-5 col-xxl-3">
+                        <div class="card border-2 border-white text-bg-dark">
+                            <img src="img/cera.png" class="card-img img-filter" alt="...">
+                            <div class="card-img-overlay d-flex flex-column justify-content-center">
+                                <h3 class="card-title">Depilação com Cera</h3>
+                                <p class="card-text">A depilação com cera tem vantagem de ser rápida e eficaz, tem como objetivo tirar os pelos do corpo na raiz.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-sm-12 col-lg-5 col-xxl-3">
+                        <div class="card border-2 border-white text-bg-dark">
+                            <img src="img/acabamentos.png" class="card-img img-filter" alt="...">
+                            <div class="card-img-overlay d-flex flex-column justify-content-center">
+                                <h3 class="card-title">Acabamentos</h3>
+                                <p class="card-text">O serviço de acabamento de cabelo é mais importante para seu visual final so que você imagina.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Seção de "Depoimentos" com um carrossel -->
+        <section id="testimonial" class="container-fluid py-4">
+            <h2 class="text-center py-5">Nossos Clientes</h2>
+
+            <!-- Carrossel do Bootstrap -->
+            <div id="carouselExampleAutoplaying" class="carousel slide w-80 mx-auto" data-bs-ride="carousel">
+                <!-- Indicadores do carrossel (os pontinhos na parte inferior) -->
+                <div class="carousel-indicators">
+                    <button type="button" data-bs-target="#carouselExampleAutoplaying" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+                    <button type="button" data-bs-target="#carouselExampleAutoplaying" data-bs-slide-to="1" aria-label="Slide 2"></button>
+                    <button type="button" data-bs-target="#carouselExampleAutoplaying" data-bs-slide-to="2" aria-label="Slide 3"></button>
+                    <button type="button" data-bs-target="#carouselExampleAutoplaying" data-bs-slide-to="3" aria-label="Slide 4"></button>
+                </div>
+                <!-- Conteúdo dos slides do carrossel -->
+                <div class="carousel-inner pb-5">
+                    <!-- Item ativo do carrossel -->
+                    <div class="carousel-item active">
+                        <div class="d-block card mx-auto bg-transparent text-white border-0 mb-3 w-50">
+                            <div class="card-body text-center shadow-lg rounded">
+                                <h5 class="card-title">Cliente 1</h5>
+                                <p class="card-text">Essa barbearia é muito top. Atendimento incrível. Super recomendo.</p>
+                                <p class="card-text"><small class="text-white-50">Há 1 mês atrás.</small></p>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Itens subsequentes do carrossel -->
+                    <div class="carousel-item">
+                        <div class="d-block card mx-auto bg-transparent text-white border-0 mb-3 w-50">
+                            <div class="card-body text-center shadow-lg rounded">
+                                <h5 class="card-title">Cliente 2</h5>
+                                <p class="card-text">Só tem fera aqui. Fizeram um corte top que até mudou meu CFP.</p>
+                                <p class="card-text"><small class="text-white-50">há 1 ano atrás.</small></p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="carousel-item">
+                        <div class="d-block card mx-auto bg-transparent text-white border-0 mb-3 w-50">
+                            <div class="card-body text-center shadow-lg rounded">
+                                <h5 class="card-title">Cliente 3</h5>
+                                <p class="card-text">Melhor barbearia que já fui na vida. Atendimento excelente e profissionais muito qualificados.</p>
+                                <p class="card-text"><small class="text-white-50">há 5 horas atrás.</small></p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="carousel-item">
+                        <div class="d-block card mx-auto bg-transparent text-white border-0 mb-3 w-50">
+                            <div class="card-body text-center shadow-lg rounded">
+                                <h5 class="card-title">Cliente 4</h5>
+                                <p class="card-text">Profissionais muito qualificados. Atendimento excelente. Super recomendo.</p>
+                                <p class="card-text"><small class="text-white-50">há 2 dias atrás.</small></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Botão de navegação para o slide anterior -->
+                <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleAutoplaying" data-bs-slide="prev">
+                    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                    <span class="visually-hidden">Previous</span>
+                </button>
+                <!-- Botão de navegação para o próximo slide -->
+                <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleAutoplaying" data-bs-slide="next">
+                    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                    <span class="visually-hidden">Next</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- Seção de "Contato" com um formulário -->
+        <section id="contact" class="container-fluid py-4 mb-3 border-2 border-top border-black">
+            <h2 class="text-center py-5">Contato</h2>
+
+            <div class="container d-flex flex-column align-items-center">
+                <div class="text-center mb-4 pt-3 border-top border-2 border-black w-50">
+                    <h5>Entre em contato conosco:</h3>
+                </div>
+
+                <!-- Formulário de contato -->
+                <form class="w-100 pb-5 bg-black bg-opacity-10 p-4 rounded">
+                    <div class="mb-3">
+                        <label for="exampleInputName" class="form-label">Nome</label>
+                        <input type="text" class="form-control" id="exampleInputName" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="exampleInputEmail1" class="form-label">Email</label>
+                        <input type="email" class="form-control" id="exampleInputEmail1" aria-describedby="emailHelp" placeholder="seuemail@gmail.com" required>
+                        <div id="emailHelp" class="text-white-50">Nunca compartilharemos seus dados.</div>
+                    </div>
+                    <div class="mb-3 mt-4">
+                        <div class="form-floating">
+                            <textarea class="form-control" placeholder="Leave a comment here" id="floatingTextarea" required></textarea>
+                            <label for="floatingTextarea">Mensagem</label>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100 mt-3">Enviar</button>
+                    <!-- Elemento para exibir mensagens de alerta. A mensagem é injetada aqui via JavaScript -->
+                    <div class="fixed-top container mt-2" id="liveAlertPlaceholder"></div>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <!-- Rodapé da página -->
+    <footer>
+        <div class="bg-black text-center text-white p-3">
+            <p class="mb-0">© 2024 Estilo Livre. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+    
+    <!-- Scripts JavaScript do Bootstrap 5 e arquivo JS local -->
+    <!-- Inclui todas as funcionalidades do Bootstrap, como o carrossel e o navbar. Deve ser o primeiro script -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" xintegrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+    <!-- Script JavaScript personalizado (arquivo local) -->
+    <script src="js/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+body {
+    background-color: #5e2a09 !important;
+    font-family: 'Times New Roman', Times, serif;
+}
+
+.img-filter {
+    filter: brightness(50%);
+}
+
+.card:hover .card-img {
+    filter: sepia(100%) brightness(30%);
+    cursor: pointer;
+}
