@@ -15,7 +15,7 @@
 </p>
 
 <p align="center">
-  <a href="https://barbearia-estilo-livre-galm0ubf3-sara-alves-projects.vercel.app/">
+  <a href="https://barbearia-estilo-livre-ten.vercel.app/">
     <strong>Acessar demonstração ↗️</strong>
   </a>
 </p>
@@ -125,7 +125,7 @@ Abra o projeto no Visual Studio Code e utilize a extensão Live Server para exec
 O projeto está publicado na Vercel.
 
 <p align="center">
-  <a href="https://barbearia-estilo-livre-galm0ubf3-sara-alves-projects.vercel.app/">
+  <a href="https://barbearia-estilo-livre-ten.vercel.app/">
     <img src="https://img.shields.io/badge/VER%20PROJETO-C7A66A?style=for-the-badge&logo=vercel&logoColor=111916" alt="Acessar projeto"/>
   </a>
 </p>
