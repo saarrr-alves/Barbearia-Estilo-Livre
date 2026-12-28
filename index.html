@@ -1,301 +1,585 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" class="scroll-smooth">
 <head>
-    <!-- Define a codificação de caracteres para a página -->
     <meta charset="UTF-8">
-    <!-- Configura a viewport para garantir que a página seja responsiva em dispositivos móveis -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <!-- Título que aparece na aba do navegador -->
-    <title>Estilo Livre</title>
+    <title>Barbearia Estilo Livre | Cortes, Barba & Estilo</title>
+    
+    <!-- Google Fonts: Oswald (Títulos) & Inter (Textos) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        carbon: '#0C0C0E',
+                        cream: '#F4F3EF',
+                        gold: '#C69749',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Oswald', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
 
-    <!-- Links para arquivos CSS e bibliotecas externas -->
-    <!-- Estilo personalizado do site (arquivo local) -->
+    <!-- CSS Separado -->
     <link rel="stylesheet" href="css/style.css">
-    <!-- Importa a biblioteca de ícones Bootstrap Icons -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
-    <!-- Importa o arquivo CSS do Bootstrap 5.3 para os estilos base -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" xintegrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
-</head>
-<!-- O corpo da página, com a classe 'text-white' para definir a cor do texto padrão -->
-<body class="text-white">
 
-    <!-- Seção do cabeçalho do site -->
-    <header class="bg-black text-center py-5">
-        <h1>Estilo Livre</h1>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="bg-carbon text-cream font-sans antialiased selection:bg-gold selection:text-carbon overflow-x-hidden">
+
+    <!-- Faixa Superior & Navbar Sólida -->
+    <header class="fixed top-0 left-0 right-0 z-50 bg-carbon border-b border-cream/15">
+        <!-- Banner Pequeno no Topo -->
+        <div class="bg-gold text-carbon text-[11px] sm:text-xs font-bold uppercase tracking-widest py-1.5 px-4 text-center flex items-center justify-center gap-2">
+            <span class="w-1.5 h-1.5 rounded-full bg-carbon shrink-0"></span>
+            <span>Agendamentos abertos para esta semana • Garanta sua cadeira</span>
+        </div>
+
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 sm:h-20 flex items-center justify-between">
+            <!-- Logo com Esqueleto de Óculos -->
+            <a href="#" class="flex items-center gap-3 group">
+                <div class="w-11 h-11 rounded-xl bg-gold flex items-center justify-center text-carbon p-1.5 group-hover:opacity-90 transition-opacity shrink-0">
+                    <svg viewBox="0 0 64 64" width="32" height="32" class="w-8 h-8 fill-current" xmlns="http://www.w3.org/2000/svg" aria-label="Logo Caveira de Óculos">
+                        <path d="M32 6C18.7 6 8 16.2 8 28.8c0 6.5 2.8 12.3 7.3 16.4V53c0 2.8 2.2 5 5 5h23.4c2.8 0 5-2.2 5-5v-7.8C53.2 41.1 56 35.3 56 28.8 56 16.2 45.3 6 32 6zm12.7 36.5-1.4 1.2V53H20.7v-9.3l-1.4-1.2C15.5 39.2 13.3 34.2 13.3 28.8 13.3 19.1 21.7 11.3 32 11.3s18.7 7.8 18.7 17.5c0 5.4-2.2 10.4-6 13.7z"/>
+                        <path d="M11 24h42v4h-3.2l-1.5 7.5c-.6 3-3.2 5.2-6.3 5.2h-4.5c-2.9 0-5.4-1.9-6.2-4.7L30 31.5h-4l-1.3 4.5c-.8 2.8-3.3 4.7-6.2 4.7H14c-3.1 0-5.7-2.2-6.3-5.2L6.2 28H11v-4zm4.8 4 1.1 5.8c.2 1 1.1 1.7 2.1 1.7h4.2c1 0 1.8-.6 2.1-1.6l1.7-5.9H15.8zm21.2 0 1.7 5.9c.3 1 1.1 1.6 2.1 1.6H45c1 0 1.9-.7 2.1-1.7L48.2 28H37z"/>
+                        <path d="M32 37.5 29.2 43h5.6L32 37.5z"/>
+                        <rect x="24" y="48" width="2.5" height="6" rx="1"/>
+                        <rect x="30.75" y="48" width="2.5" height="6" rx="1"/>
+                        <rect x="37.5" y="48" width="2.5" height="6" rx="1"/>
+                    </svg>
+                </div>
+                <div class="flex flex-col">
+                    <span class="font-display font-bold text-xl tracking-wider uppercase leading-none text-cream">Estilo <span class="text-gold">Livre</span></span>
+                    <span class="text-[10px] uppercase tracking-[0.2em] text-cream/60 font-medium">Barbearia & Club</span>
+                </div>
+            </a>
+
+            <!-- Desktop Menu -->
+            <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-cream/80">
+                <a href="#servicos" class="hover:text-gold transition-colors">Serviços</a>
+                <a href="#barbeiros" class="hover:text-gold transition-colors">Barbeiros</a>
+                <a href="#portfolio" class="hover:text-gold transition-colors">Cortes & Estilo</a>
+                <a href="#localizacao" class="hover:text-gold transition-colors">Onde Estamos</a>
+            </nav>
+
+            <!-- CTA Button -->
+            <div class="flex items-center gap-3">
+                <button onclick="openBookingModal('Combo Estilo Livre')" class="bg-gold hover:opacity-90 text-carbon font-bold text-xs sm:text-sm px-4 sm:px-5 py-2.5 rounded-xl transition-opacity active:scale-95 flex items-center gap-2">
+                    <i data-lucide="calendar" class="w-4 h-4"></i>
+                    <span>Agendar Horário</span>
+                </button>
+            </div>
+        </div>
     </header>
 
-    <!-- Barra de navegação principal -->
-    <nav class="navbar navbar-expand-lg bg-black" data-bs-theme="dark">
-        <div class="container-fluid d-flex justify-content-center">
-            <!-- Botão de "hambúrguer" para telas pequenas (mobile) -->
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
-                <span class="navbar-toggler-icon text-white"></span>
-            </button>
-            <!-- Conteúdo da barra de navegação, que é recolhido em telas pequenas -->
-            <div class="collapse navbar-collapse" id="navbarSupportedContent">
-                <!-- Lista de links de navegação -->
-                <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
-                    <li class="nav-item">
-                        <a class="nav-link text-white active" aria-current="page" href="#home">Home</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link text-white" href="#about">Sobre Nós</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link text-white" href="#service">Serviços</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link text-white" href="#testimonial">Depoimentos</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link text-white" href="#contact">Contato</a>
-                    </li>
-                </ul>
+    <!-- 1ª DOBRA: Hero Section -->
+    <section class="relative pt-32 pb-16 sm:pt-40 sm:pb-24 lg:pt-48 lg:pb-32 bg-carbon border-b border-cream/10">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+                <div class="lg:col-span-7">
+                    <h1 class="font-display text-4xl sm:text-6xl lg:text-7xl font-bold uppercase tracking-tight text-cream leading-[1.05] mb-6">
+                        Sua identidade, <br>
+                        <span class="text-gold">sem regras.</span>
+                    </h1>
+
+                    <p class="text-cream/75 text-base sm:text-lg leading-relaxed mb-8 max-w-xl">
+                        Na <strong class="text-cream font-semibold">Estilo Livre</strong>, unimos a precisão da navalha clássica com as tendências mais atuais do visagismo masculino. Um ambiente feito para você relaxar, tomar uma gelada e sair renovado.
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row gap-3.5 sm:items-center">
+                        <button onclick="openBookingModal('Combo Estilo Livre')" class="bg-gold hover:opacity-90 text-carbon font-bold text-sm sm:text-base px-7 py-4 rounded-xl transition-opacity active:scale-95 flex items-center justify-center gap-2.5">
+                            <i data-lucide="calendar-check" class="w-5 h-5"></i>
+                            <span>Reservar Minha Cadeira</span>
+                        </button>
+                        <a href="#servicos" class="bg-carbon hover:bg-cream/5 border border-cream/25 text-cream font-semibold text-sm sm:text-base px-7 py-4 rounded-xl transition-colors flex items-center justify-center gap-2">
+                            <span>Ver Tabela de Preços</span>
+                            <i data-lucide="arrow-down" class="w-4 h-4 text-gold"></i>
+                        </a>
+                    </div>
+
+                    <div class="mt-10 pt-8 border-t border-cream/15 flex flex-wrap items-center gap-6 sm:gap-8">
+                        <div class="flex items-center gap-3">
+                            <div class="flex -space-x-2">
+                                <img class="w-9 h-9 rounded-full object-cover border-2 border-carbon" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=100&q=80" onerror="this.src='https://placehold.co/100x100/0C0C0E/C69749?text=C1'" alt="Cliente 1">
+                                <img class="w-9 h-9 rounded-full object-cover border-2 border-carbon" src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=100&q=80" onerror="this.src='https://placehold.co/100x100/0C0C0E/C69749?text=C2'" alt="Cliente 2">
+                                <img class="w-9 h-9 rounded-full object-cover border-2 border-carbon" src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=100&q=80" onerror="this.src='https://placehold.co/100x100/0C0C0E/C69749?text=C3'" alt="Cliente 3">
+                            </div>
+                            <div>
+                                <div class="flex items-center gap-1 text-gold">
+                                    <i data-lucide="star" class="w-3.5 h-3.5 fill-gold"></i>
+                                    <i data-lucide="star" class="w-3.5 h-3.5 fill-gold"></i>
+                                    <i data-lucide="star" class="w-3.5 h-3.5 fill-gold"></i>
+                                    <i data-lucide="star" class="w-3.5 h-3.5 fill-gold"></i>
+                                    <i data-lucide="star" class="w-3.5 h-3.5 fill-gold"></i>
+                                    <span class="text-xs font-bold text-cream ml-1">4.9</span>
+                                </div>
+                                <p class="text-xs text-cream/60">+1.200 clientes atendidos</p>
+                            </div>
+                        </div>
+
+                        <div class="h-8 w-px bg-cream/15 hidden sm:block"></div>
+
+                        <div class="flex items-center gap-2.5 text-xs text-cream/75">
+                            <div class="w-8 h-8 rounded-lg bg-gold/15 border border-gold/30 flex items-center justify-center text-gold">
+                                <i data-lucide="beer" class="w-4 h-4"></i>
+                            </div>
+                            <span>1ª bebida por<br><strong class="text-cream">conta da casa</strong></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-5">
+                    <div class="relative rounded-2xl overflow-hidden border-2 border-gold bg-carbon aspect-[4/5] max-w-md mx-auto">
+                        <img 
+                            src="https://images.unsplash.com/photo-1622286342621-4bd786c2447c?auto=format&fit=crop&w=900&q=85" 
+                            onerror="this.src='https://placehold.co/900x1125/0C0C0E/C69749?text=Barbearia+Estilo+Livre'"
+                            alt="Barbeiro executando corte degradê moderno na Estilo Livre" 
+                            class="w-full h-full object-cover"
+                        >
+                        <div class="absolute bottom-4 left-4 right-4 bg-carbon border border-cream/20 p-4 rounded-xl flex items-center justify-between">
+                            <div>
+                                <p class="text-[11px] uppercase tracking-wider text-gold font-bold">Mais Pedido</p>
+                                <p class="text-sm font-bold text-cream">Combo Estilo Livre (Cabelo + Barba)</p>
+                            </div>
+                            <span class="font-display text-xl font-bold text-gold">R$ 75</span>
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
-    </nav>
+    </section>
 
-    <!-- Conteúdo principal da página -->
-    <main class="py-4">
-        <!-- Seção de "Home" ou Introdução -->
-        <section id="home" class="pb-4 px-5 border-bottom border-black">
-            <!-- Card com imagem e texto -->
-            <div class="card border border-0 bg-transparent text-white">
-                <div class="row g-0">
-                    <!-- Coluna para a imagem -->
-                    <div class="col-md-4 px-5">
-                        <img src="img/barbearia_logo.png" class="img-fluid rounded-start" style="width: 350px;" alt="...">
+    <!-- 2ª DOBRA: Tabela de Serviços & Valores -->
+    <section id="servicos" class="py-16 sm:py-24 bg-texture-marble text-carbon border-b border-cream/10">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6">
+            <div class="text-center max-w-2xl mx-auto mb-12 sm:mb-16">
+                <span class="text-gold font-bold text-xs uppercase tracking-[0.2em]">Menu de Serviços</span>
+                <h2 class="font-display text-3xl sm:text-5xl font-bold uppercase text-carbon mt-2">Nossos Serviços & Valores</h2>
+                <p class="text-carbon/70 text-sm sm:text-base mt-3">Escolha o serviço ideal para o seu visual. Clique em qualquer opção para agendar diretamente.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                <!-- Card 1 -->
+                <div class="bg-cream border border-carbon/15 hover:border-gold p-6 rounded-2xl transition-colors flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-start justify-between gap-4 mb-3">
+                            <h3 class="font-display text-xl font-bold text-carbon uppercase">Corte Degradê / Fade</h3>
+                            <span class="font-display text-2xl font-bold text-gold shrink-0">R$ 45</span>
+                        </div>
+                        <p class="text-sm text-carbon/75 leading-relaxed mb-6">Low, Mid ou High Fade na navalha ou shaver, finalizado com pomada modeladora e secagem.</p>
                     </div>
-                    <!-- Coluna para o texto e o botão -->
-                    <div class="col-md-8 my-5 py-5">
-                        <div class="card-body">
-                            <h2 class="card-title">O lugar para grandes homens</h2>
-                            <p class="card-text">No Estilo Livre oferecemos mais que cabelo, barba e bigode. Aqui você encontra e faz amigos enquanto relaxa e recebe um atendimento personalizado com profissionais altamente qualificados.</p>
-                            <button type="button" class="btn bg-black text-white btn-lg">Reservar Horário</button>
+                    <div class="flex items-center justify-between pt-4 border-t border-carbon/10">
+                        <span class="text-xs text-carbon/60 flex items-center gap-1.5"><i data-lucide="clock" class="w-3.5 h-3.5 text-gold"></i> 40 min</span>
+                        <button onclick="openBookingModal('Corte Degradê / Fade - R$ 45')" class="text-sm font-bold text-carbon hover:text-gold flex items-center gap-1 transition-colors">
+                            Agendar agora <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Card 2 (Destaque) -->
+                <div class="bg-carbon border-2 border-gold p-6 rounded-2xl relative flex flex-col justify-between text-cream">
+                    <span class="absolute -top-3 right-5 bg-gold text-carbon text-[10px] font-bold uppercase tracking-widest px-3 py-1 rounded-full">
+                        Mais Escolhido
+                    </span>
+                    <div>
+                        <div class="flex items-start justify-between gap-4 mb-3">
+                            <h3 class="font-display text-xl font-bold text-cream uppercase">Combo Estilo Livre</h3>
+                            <span class="font-display text-2xl font-bold text-gold shrink-0">R$ 75</span>
+                        </div>
+                        <p class="text-sm text-cream/75 leading-relaxed mb-6">Corte completo + Barba terapia com toalha quente, esfoliação facial e óleo hidratante premium.</p>
+                    </div>
+                    <div class="flex items-center justify-between pt-4 border-t border-cream/15">
+                        <span class="text-xs text-cream/65 flex items-center gap-1.5"><i data-lucide="clock" class="w-3.5 h-3.5 text-gold"></i> 1h 10min</span>
+                        <button onclick="openBookingModal('Combo Estilo Livre - R$ 75')" class="bg-gold hover:opacity-90 text-carbon text-xs font-bold px-4 py-2 rounded-lg transition-opacity">
+                            Reservar Combo
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="bg-cream border border-carbon/15 hover:border-gold p-6 rounded-2xl transition-colors flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-start justify-between gap-4 mb-3">
+                            <h3 class="font-display text-xl font-bold text-carbon uppercase">Barba Terapia</h3>
+                            <span class="font-display text-2xl font-bold text-gold shrink-0">R$ 40</span>
+                        </div>
+                        <p class="text-sm text-carbon/75 leading-relaxed mb-6">Alinhamento milimétrico na navalha, vapor de ozônio, toalha quente e massagem facial relaxante.</p>
+                    </div>
+                    <div class="flex items-center justify-between pt-4 border-t border-carbon/10">
+                        <span class="text-xs text-carbon/60 flex items-center gap-1.5"><i data-lucide="clock" class="w-3.5 h-3.5 text-gold"></i> 35 min</span>
+                        <button onclick="openBookingModal('Barba Terapia - R$ 40')" class="text-sm font-bold text-carbon hover:text-gold flex items-center gap-1 transition-colors">
+                            Agendar agora <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="bg-cream border border-carbon/15 hover:border-gold p-6 rounded-2xl transition-colors flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-start justify-between gap-4 mb-3">
+                            <h3 class="font-display text-xl font-bold text-carbon uppercase">Freestyle / Pigmentação</h3>
+                            <span class="font-display text-2xl font-bold text-gold shrink-0">R$ 60</span>
+                        </div>
+                        <p class="text-sm text-carbon/75 leading-relaxed mb-6">Corte personalizado com desenhos artísticos, riscos na navalha ou realce natural dos fios.</p>
+                    </div>
+                    <div class="flex items-center justify-between pt-4 border-t border-carbon/10">
+                        <span class="text-xs text-carbon/60 flex items-center gap-1.5"><i data-lucide="clock" class="w-3.5 h-3.5 text-gold"></i> 50 min</span>
+                        <button onclick="openBookingModal('Freestyle / Pigmentação - R$ 60')" class="text-sm font-bold text-carbon hover:text-gold flex items-center gap-1 transition-colors">
+                            Agendar agora <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Card 5 -->
+                <div class="bg-cream border border-carbon/15 hover:border-gold p-6 rounded-2xl transition-colors flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-start justify-between gap-4 mb-3">
+                            <h3 class="font-display text-xl font-bold text-carbon uppercase">Platinado / Nevou</h3>
+                            <span class="font-display text-2xl font-bold text-gold shrink-0">R$ 130</span>
+                        </div>
+                        <p class="text-sm text-carbon/75 leading-relaxed mb-6">Descoloração global com proteção capilar, matização platinada e corte finalizado incluso.</p>
+                    </div>
+                    <div class="flex items-center justify-between pt-4 border-t border-carbon/10">
+                        <span class="text-xs text-carbon/60 flex items-center gap-1.5"><i data-lucide="clock" class="w-3.5 h-3.5 text-gold"></i> 2h 00min</span>
+                        <button onclick="openBookingModal('Platinado / Nevou - R$ 130')" class="text-sm font-bold text-carbon hover:text-gold flex items-center gap-1 transition-colors">
+                            Agendar agora <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Card 6 -->
+                <div class="bg-cream border border-carbon/15 hover:border-gold p-6 rounded-2xl transition-colors flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-start justify-between gap-4 mb-3">
+                            <h3 class="font-display text-xl font-bold text-carbon uppercase">Sobrancelha & Acabamento</h3>
+                            <span class="font-display text-2xl font-bold text-gold shrink-0">R$ 20</span>
+                        </div>
+                        <p class="text-sm text-carbon/75 leading-relaxed mb-6">Limpeza e alinhamento masculino na navalha e pinça + acabamento (pezinho) renovado.</p>
+                    </div>
+                    <div class="flex items-center justify-between pt-4 border-t border-carbon/10">
+                        <span class="text-xs text-carbon/60 flex items-center gap-1.5"><i data-lucide="clock" class="w-3.5 h-3.5 text-gold"></i> 15 min</span>
+                        <button onclick="openBookingModal('Sobrancelha & Acabamento - R$ 20')" class="text-sm font-bold text-carbon hover:text-gold flex items-center gap-1 transition-colors">
+                            Agendar agora <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3ª DOBRA: Carrossel dos Barbeiros (Carregado via /data/barbeiros.json) -->
+    <section id="barbeiros" class="py-16 sm:py-24 bg-texture-leather border-b border-cream/10">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-10 sm:mb-12 gap-4">
+                <div>
+                    <span class="text-gold font-semibold text-xs uppercase tracking-[0.2em]">Nosso Time</span>
+                    <h2 class="font-display text-3xl sm:text-5xl font-bold uppercase text-cream mt-2">Mestres da Navalha</h2>
+                </div>
+                
+                <!-- Controles do Carrossel -->
+                <div class="flex items-center gap-3">
+                    <button onclick="scrollBarbers(-1)" aria-label="Barbeiro anterior" class="w-11 h-11 rounded-xl bg-carbon border border-cream/25 hover:border-gold text-cream hover:text-gold flex items-center justify-center transition-colors active:scale-95">
+                        <i data-lucide="chevron-left" class="w-5 h-5"></i>
+                    </button>
+                    <button onclick="scrollBarbers(1)" aria-label="Próximo barbeiro" class="w-11 h-11 rounded-xl bg-gold text-carbon hover:opacity-90 flex items-center justify-center transition-opacity active:scale-95">
+                        <i data-lucide="chevron-right" class="w-5 h-5"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Container do Carrossel (Populado pelo script.js) -->
+            <div id="barbersCarousel" class="flex gap-5 overflow-x-auto snap-x snap-mandatory scroll-smooth pb-4 no-scrollbar"></div>
+        </div>
+    </section>
+
+    <!-- Seção de Diferenciais -->
+    <section id="experiencia" class="py-14 sm:py-20 bg-carbon border-b border-cream/10">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+                <div class="bg-carbon border border-cream/15 p-6 rounded-2xl">
+                    <div class="w-11 h-11 rounded-xl bg-gold/15 text-gold flex items-center justify-center mb-4">
+                        <i data-lucide="flame" class="w-5 h-5"></i>
+                    </div>
+                    <h3 class="font-display text-lg font-bold uppercase text-cream mb-1.5">Toalha Quente & Vapor</h3>
+                    <p class="text-sm text-cream/70 leading-relaxed">Ritual tradicional de barboterapia com óleos essenciais e abertura dos poros.</p>
+                </div>
+
+                <div class="bg-carbon border border-cream/15 p-6 rounded-2xl">
+                    <div class="w-11 h-11 rounded-xl bg-gold/15 text-gold flex items-center justify-center mb-4">
+                        <i data-lucide="sparkles" class="w-5 h-5"></i>
+                    </div>
+                    <h3 class="font-display text-lg font-bold uppercase text-cream mb-1.5">Visagismo Personalizado</h3>
+                    <p class="text-sm text-cream/70 leading-relaxed">Analisamos o formato do seu rosto e textura do fio antes de passar a máquina.</p>
+                </div>
+
+                <div class="bg-carbon border border-cream/15 p-6 rounded-2xl">
+                    <div class="w-11 h-11 rounded-xl bg-gold/15 text-gold flex items-center justify-center mb-4">
+                        <i data-lucide="snowflake" class="w-5 h-5"></i>
+                    </div>
+                    <h3 class="font-display text-lg font-bold uppercase text-cream mb-1.5">Ambiente Climatizado</h3>
+                    <p class="text-sm text-cream/70 leading-relaxed">Som ambiente, resenha boa, café expresso e cerveja gelada à sua disposição.</p>
+                </div>
+
+                <div class="bg-carbon border border-cream/15 p-6 rounded-2xl">
+                    <div class="w-11 h-11 rounded-xl bg-gold/15 text-gold flex items-center justify-center mb-4">
+                        <i data-lucide="clock" class="w-5 h-5"></i>
+                    </div>
+                    <h3 class="font-display text-lg font-bold uppercase text-cream mb-1.5">Pontualidade Britânica</h3>
+                    <p class="text-sm text-cream/70 leading-relaxed">Sem filas intermináveis. Respeitamos o seu tempo com agendamento ágil.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Galeria de Cortes & Estilos -->
+    <section id="portfolio" class="py-16 sm:py-24 bg-carbon border-t border-cream/10">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-10 sm:mb-14 gap-4">
+                <div>
+                    <span class="text-gold font-semibold text-xs uppercase tracking-[0.2em]">Portfólio Real</span>
+                    <h2 class="font-display text-3xl sm:text-5xl font-bold uppercase text-cream mt-2">Cortes & Estilo</h2>
+                </div>
+                <p class="text-cream/70 text-sm max-w-md">Inspire-se nos trabalhos executados pela nossa bancada. Do clássico alinhado ao freestyle urbano.</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                <div class="group relative rounded-2xl overflow-hidden aspect-[4/5] bg-carbon border border-cream/15">
+                    <img src="https://images.unsplash.com/photo-1599351431202-1e0f0137899a?auto=format&fit=crop&w=800&q=80" onerror="this.src='https://placehold.co/800x1000/0C0C0E/C69749?text=Mid+Fade'" alt="Corte Mid Fade" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    <div class="absolute bottom-4 left-4 right-4 bg-carbon/95 border border-cream/15 p-4 rounded-xl">
+                        <span class="text-xs font-bold uppercase tracking-wider text-gold">Fade & Textura</span>
+                        <h3 class="font-display text-lg font-bold text-cream uppercase">Mid Fade Navalhado</h3>
+                    </div>
+                </div>
+
+                <div class="group relative rounded-2xl overflow-hidden aspect-[4/5] bg-carbon border border-cream/15">
+                    <img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=800&q=80" onerror="this.src='https://placehold.co/800x1000/0C0C0E/C69749?text=Barba+Alinhada'" alt="Barba Terapia" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    <div class="absolute bottom-4 left-4 right-4 bg-carbon/95 border border-cream/15 p-4 rounded-xl">
+                        <span class="text-xs font-bold uppercase tracking-wider text-gold">Barboterapia</span>
+                        <h3 class="font-display text-lg font-bold text-cream uppercase">Barba Lenhador & Navalha</h3>
+                    </div>
+                </div>
+
+                <div class="group relative rounded-2xl overflow-hidden aspect-[4/5] bg-carbon border border-cream/15 sm:col-span-2 lg:col-span-1">
+                    <img src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?auto=format&fit=crop&w=800&q=80" onerror="this.src='https://placehold.co/800x1000/0C0C0E/C69749?text=Social+Moderno'" alt="Corte Clássico Tesoura" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    <div class="absolute bottom-4 left-4 right-4 bg-carbon/95 border border-cream/15 p-4 rounded-xl">
+                        <span class="text-xs font-bold uppercase tracking-wider text-gold">Clássico & Tesoura</span>
+                        <h3 class="font-display text-lg font-bold text-cream uppercase">Executivo & Pompadour</h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cartão Fidelidade Digital -->
+    <section class="py-16 sm:py-20 bg-texture-marble text-carbon border-t border-cream/10">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6">
+            <div class="bg-carbon border-2 border-gold rounded-3xl p-6 sm:p-10 lg:p-12 text-cream">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <div class="lg:col-span-7">
+                        <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-gold mb-3">
+                            <i data-lucide="award" class="w-4 h-4"></i> Clube Estilo Livre
+                        </span>
+                        <h2 class="font-display text-3xl sm:text-4xl font-bold uppercase text-cream leading-tight">
+                            Complete 10 cortes e ganhe o <span class="text-gold">11º totalmente grátis.</span>
+                        </h2>
+                        <p class="text-cream/75 text-sm sm:text-base mt-3 leading-relaxed">
+                            Aqui a sua fidelidade vale muito. A cada atendimento na Estilo Livre, você acumula um selo digital no seu cadastro pelo WhatsApp.
+                        </p>
+                    </div>
+
+                    <div class="lg:col-span-5 bg-carbon border border-cream/20 p-5 rounded-2xl">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="font-display text-sm uppercase tracking-wider font-bold text-cream">Cartão Fidelidade</span>
+                            <span class="text-xs text-gold font-semibold">7 / 10 Selos</span>
+                        </div>
+                        <div class="grid grid-cols-5 gap-2.5">
+                            <div class="aspect-square rounded-xl bg-gold text-carbon flex items-center justify-center"><i data-lucide="check" class="w-4 h-4 stroke-[3]"></i></div>
+                            <div class="aspect-square rounded-xl bg-gold text-carbon flex items-center justify-center"><i data-lucide="check" class="w-4 h-4 stroke-[3]"></i></div>
+                            <div class="aspect-square rounded-xl bg-gold text-carbon flex items-center justify-center"><i data-lucide="check" class="w-4 h-4 stroke-[3]"></i></div>
+                            <div class="aspect-square rounded-xl bg-gold text-carbon flex items-center justify-center"><i data-lucide="check" class="w-4 h-4 stroke-[3]"></i></div>
+                            <div class="aspect-square rounded-xl bg-gold text-carbon flex items-center justify-center"><i data-lucide="check" class="w-4 h-4 stroke-[3]"></i></div>
+                            <div class="aspect-square rounded-xl bg-gold text-carbon flex items-center justify-center"><i data-lucide="check" class="w-4 h-4 stroke-[3]"></i></div>
+                            <div class="aspect-square rounded-xl bg-gold text-carbon flex items-center justify-center"><i data-lucide="check" class="w-4 h-4 stroke-[3]"></i></div>
+                            <div class="aspect-square rounded-xl bg-carbon border border-dashed border-cream/30 flex items-center justify-center text-xs text-cream/40">8</div>
+                            <div class="aspect-square rounded-xl bg-carbon border border-dashed border-cream/30 flex items-center justify-center text-xs text-cream/40">9</div>
+                            <div class="aspect-square rounded-xl bg-gold/15 border border-gold flex items-center justify-center text-gold"><i data-lucide="gift" class="w-4 h-4"></i></div>
                         </div>
                     </div>
                 </div>
             </div>
-        </section>
+        </div>
+    </section>
 
-        <!-- Seção de "Sobre Nós" -->
-        <section id="about" class="container-fluid">
-            <h2 class="text-center py-4">Quem somos?</h2>
-            <div class="row">
-                <!-- Card 1: Maior Barbearia da América Latina -->
-                <div class="col-sm-4 mb-3 mb-sm-0">
-                    <div class="card bg-black">
-                        <div class="card-body text-white d-flex align-items-center flex-column justify-content-center" style="height: 200px;">
-                            <i class="fs-1 bi bi-calendar2-week-fill"></i>
-                            <h5 class="card-title text-center">A MAIOR BARBEARIA DA AMÉRICA LATINA</h5>
-                            <p class="card-text"><small class="text-white-50">AGOSTO DE 2005</small></p>
+    <!-- Localização & Horários -->
+    <section id="localizacao" class="py-16 sm:py-24 bg-texture-leather border-t border-cream/10">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch">
+                <div class="bg-carbon border border-cream/15 p-6 sm:p-10 rounded-3xl flex flex-col justify-between">
+                    <div>
+                        <span class="text-gold font-semibold text-xs uppercase tracking-[0.2em]">Onde Estamos</span>
+                        <h2 class="font-display text-3xl sm:text-4xl font-bold uppercase text-cream mt-2 mb-6">Visite a Barbearia</h2>
+
+                        <div class="space-y-5">
+                            <div class="flex items-start gap-4">
+                                <div class="w-10 h-10 rounded-xl bg-gold/15 text-gold flex items-center justify-center shrink-0 mt-0.5">
+                                    <i data-lucide="map-pin" class="w-5 h-5"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-cream text-sm">Endereço</h4>
+                                    <p class="text-sm text-cream/75 mt-0.5">Av. Principal, 1450 - Sala 02, Centro<br>Estacionamento exclusivo na porta</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start gap-4">
+                                <div class="w-10 h-10 rounded-xl bg-gold/15 text-gold flex items-center justify-center shrink-0 mt-0.5">
+                                    <i data-lucide="clock" class="w-5 h-5"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-cream text-sm">Horário de Funcionamento</h4>
+                                    <p class="text-sm text-cream/75 mt-0.5">Segunda a Sexta: <strong class="text-cream">09h00 às 20h00</strong><br>Sábado: <strong class="text-cream">08h30 às 18h00</strong></p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start gap-4">
+                                <div class="w-10 h-10 rounded-xl bg-gold/15 text-gold flex items-center justify-center shrink-0 mt-0.5">
+                                    <i data-lucide="phone" class="w-5 h-5"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-cream text-sm">WhatsApp & Contato</h4>
+                                    <p class="text-sm text-cream/75 mt-0.5">(85) 99999-0000 • @barbeariaestilolivre</p>
+                                </div>
+                            </div>
                         </div>
+                    </div>
+
+                    <div class="mt-8 pt-6 border-t border-cream/15 flex flex-wrap gap-3">
+                        <button onclick="openBookingModal('Combo Estilo Livre')" class="flex-1 bg-gold hover:opacity-90 text-carbon font-bold text-sm py-3.5 px-5 rounded-xl transition-opacity text-center">
+                            Agendar Agora
+                        </button>
+                        <button onclick="copyAddress()" class="bg-cream/10 hover:bg-cream/20 text-cream font-semibold text-sm py-3.5 px-5 rounded-xl transition-colors flex items-center gap-2">
+                            <i data-lucide="copy" class="w-4 h-4 text-gold"></i>
+                            <span id="copyBtnText">Copiar Endereço</span>
+                        </button>
                     </div>
                 </div>
-                <!-- Card 2: Clientes Atendidos -->
-                <div class="col-sm-4 mb-3 mb-sm-0">
-                    <div class="card bg-black">
-                        <div class="card-body text-white d-flex align-items-center flex-column justify-content-center" style="height: 200px;">
-                            <i class="fs-1 bi bi-person-fill"></i>
-                            <h5 class="card-title text-center">+ DE 3 MILHÕES DE CLIENTES ATENDIDOS</h5>
-                        </div>
-                    </div>
-                </div>
-                <!-- Card 3: Unidades Comercializadas -->
-                <div class="col-sm-4">
-                    <div class="card bg-black">
-                    <div class="card-body text-white d-flex align-items-center flex-column justify-content-center" style="height: 200px;">
-                        <i class="fs-1 bi bi-house-door-fill d-flex flex-column align-items-center"></i>
-                        <h5 class="card-title text-center">40 UNIDADES COMERCIALIZADAS</h5>
-                    </div>
-                    </div>
-                </div>
-            </div>
-        </section>
 
-        <!-- Seção de "Serviços" -->
-        <section id="service" class="container-fluid py-4">
-            <h2 class="text-center py-4 border-bottom border-black border-2 w-50 mx-auto">O que oferecemos?</h2>
-            <p class="text-center py-5">Confira os serviços disponíveis.</p>
-
-            <div class="container-fluid text-center">
-                <!-- Linha do grid para os cards de serviço -->
-                <div class="row row-cols-2 justify-content-md-center gap-2">
-                    <!-- Cards individuais de serviço. Cada div representa um serviço. -->
-                    <!-- Colunas responsivas para diferentes tamanhos de tela -->
-                    <div class="col-12 col-sm-12 col-lg-5 col-xxl-3">
-                        <div class="card border-2 border-white text-bg-dark">
-                            <!-- Imagem do serviço -->
-                            <img src="img/corte.png" class="card-img img-filter" alt="...">
-                            <!-- Overlay sobre a imagem com título e descrição -->
-                            <div class="card-img-overlay d-flex flex-column justify-content-center">
-                                <h3 class="card-title">Corte</h3>
-                                <p class="card-text">Feito com base na estética e harmonia adequada para o formato do seu rosto.</p>
-                            </div>
-                        </div>
-                    </div>
-                    <!-- Repete a estrutura de card para os demais serviços (Barba, Máquina, etc.) -->
-                    <div class="col-12 col-sm-12 col-lg-5 col-xxl-3">
-                        <div class="card border-2 border-white text-bg-dark">
-                            <img src="img/barba.png" class="card-img img-filter" alt="...">
-                            <div class="card-img-overlay d-flex flex-column justify-content-center">
-                                <h3 class="card-title">Barba</h3>
-                                <p class="card-text">O tratamento que sua barba merece, feito com navalha e produtos que hidratam os pelos do rosto.</p>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-12 col-sm-12 col-lg-5 col-xxl-3">
-                        <div class="card border-2 border-white text-bg-dark">
-                            <img src="img/maquina.png" class="card-img img-filter" alt="...">
-                            <div class="card-img-overlay d-flex flex-column justify-content-center">
-                                <h3 class="card-title">Máquina</h3>
-                                <p class="card-text">Cortes com apenas a máquina de cabelo, neste serviço o uso de pentes varia conforme o serviço realizado.</p>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-12 col-sm-12 col-lg-5 col-xxl-3">
-                        <div class="card border-2 border-white text-bg-dark">
-                            <img src="img/progressiva.png" class="card-img img-filter" alt="...">
-                            <div class="card-img-overlay d-flex flex-column justify-content-center">
-                                <h3 class="card-title">Escova Progressiva</h3>
-                                <p class="card-text">A escova progressiva é um procedimento químico que alisa os cabelos gradativamente.</p>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-12 col-sm-12 col-lg-5 col-xxl-3">
-                        <div class="card border-2 border-white text-bg-dark">
-                            <img src="img/cera.png" class="card-img img-filter" alt="...">
-                            <div class="card-img-overlay d-flex flex-column justify-content-center">
-                                <h3 class="card-title">Depilação com Cera</h3>
-                                <p class="card-text">A depilação com cera tem vantagem de ser rápida e eficaz, tem como objetivo tirar os pelos do corpo na raiz.</p>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-12 col-sm-12 col-lg-5 col-xxl-3">
-                        <div class="card border-2 border-white text-bg-dark">
-                            <img src="img/acabamentos.png" class="card-img img-filter" alt="...">
-                            <div class="card-img-overlay d-flex flex-column justify-content-center">
-                                <h3 class="card-title">Acabamentos</h3>
-                                <p class="card-text">O serviço de acabamento de cabelo é mais importante para seu visual final so que você imagina.</p>
-                            </div>
-                        </div>
+                <div class="relative rounded-3xl overflow-hidden border border-cream/15 min-h-[320px] bg-carbon">
+                    <img src="https://images.unsplash.com/photo-1585747860715-2ba37e788b70?auto=format&fit=crop&w=1000&q=80" onerror="this.src='https://placehold.co/1000x800/0C0C0E/C69749?text=Ambiente+Estilo+Livre'" alt="Interior da Barbearia Estilo Livre" class="w-full h-full object-cover">
+                    <div class="absolute bottom-6 left-6 right-6 bg-carbon/95 border border-gold/40 p-4 rounded-2xl">
+                        <span class="inline-block bg-gold text-carbon text-[10px] font-bold uppercase tracking-widest px-2.5 py-1 rounded-md mb-1.5">Ambiente Exclusivo</span>
+                        <h3 class="font-display text-2xl font-bold text-cream uppercase">Conforto, estilo e resenha de primeira.</h3>
                     </div>
                 </div>
             </div>
-        </section>
+        </div>
+    </section>
 
-        <!-- Seção de "Depoimentos" com um carrossel -->
-        <section id="testimonial" class="container-fluid py-4">
-            <h2 class="text-center py-5">Nossos Clientes</h2>
-
-            <!-- Carrossel do Bootstrap -->
-            <div id="carouselExampleAutoplaying" class="carousel slide w-80 mx-auto" data-bs-ride="carousel">
-                <!-- Indicadores do carrossel (os pontinhos na parte inferior) -->
-                <div class="carousel-indicators">
-                    <button type="button" data-bs-target="#carouselExampleAutoplaying" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
-                    <button type="button" data-bs-target="#carouselExampleAutoplaying" data-bs-slide-to="1" aria-label="Slide 2"></button>
-                    <button type="button" data-bs-target="#carouselExampleAutoplaying" data-bs-slide-to="2" aria-label="Slide 3"></button>
-                    <button type="button" data-bs-target="#carouselExampleAutoplaying" data-bs-slide-to="3" aria-label="Slide 4"></button>
+    <!-- Footer -->
+    <footer class="bg-carbon border-t border-cream/15 py-10">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-2.5">
+                <div class="w-8 h-8 rounded-lg bg-gold flex items-center justify-center text-carbon">
+                    <i data-lucide="scissors" class="w-4 h-4"></i>
                 </div>
-                <!-- Conteúdo dos slides do carrossel -->
-                <div class="carousel-inner pb-5">
-                    <!-- Item ativo do carrossel -->
-                    <div class="carousel-item active">
-                        <div class="d-block card mx-auto bg-transparent text-white border-0 mb-3 w-50">
-                            <div class="card-body text-center shadow-lg rounded">
-                                <h5 class="card-title">Cliente 1</h5>
-                                <p class="card-text">Essa barbearia é muito top. Atendimento incrível. Super recomendo.</p>
-                                <p class="card-text"><small class="text-white-50">Há 1 mês atrás.</small></p>
-                            </div>
-                        </div>
-                    </div>
-                    <!-- Itens subsequentes do carrossel -->
-                    <div class="carousel-item">
-                        <div class="d-block card mx-auto bg-transparent text-white border-0 mb-3 w-50">
-                            <div class="card-body text-center shadow-lg rounded">
-                                <h5 class="card-title">Cliente 2</h5>
-                                <p class="card-text">Só tem fera aqui. Fizeram um corte top que até mudou meu CFP.</p>
-                                <p class="card-text"><small class="text-white-50">há 1 ano atrás.</small></p>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="carousel-item">
-                        <div class="d-block card mx-auto bg-transparent text-white border-0 mb-3 w-50">
-                            <div class="card-body text-center shadow-lg rounded">
-                                <h5 class="card-title">Cliente 3</h5>
-                                <p class="card-text">Melhor barbearia que já fui na vida. Atendimento excelente e profissionais muito qualificados.</p>
-                                <p class="card-text"><small class="text-white-50">há 5 horas atrás.</small></p>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="carousel-item">
-                        <div class="d-block card mx-auto bg-transparent text-white border-0 mb-3 w-50">
-                            <div class="card-body text-center shadow-lg rounded">
-                                <h5 class="card-title">Cliente 4</h5>
-                                <p class="card-text">Profissionais muito qualificados. Atendimento excelente. Super recomendo.</p>
-                                <p class="card-text"><small class="text-white-50">há 2 dias atrás.</small></p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <!-- Botão de navegação para o slide anterior -->
-                <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleAutoplaying" data-bs-slide="prev">
-                    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-                    <span class="visually-hidden">Previous</span>
-                </button>
-                <!-- Botão de navegação para o próximo slide -->
-                <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleAutoplaying" data-bs-slide="next">
-                    <span class="carousel-control-next-icon" aria-hidden="true"></span>
-                    <span class="visually-hidden">Next</span>
-                </button>
+                <span class="font-display font-bold text-lg tracking-wider uppercase text-cream">Estilo <span class="text-gold">Livre</span></span>
             </div>
-        </section>
-
-        <!-- Seção de "Contato" com um formulário -->
-        <section id="contact" class="container-fluid py-4 mb-3 border-2 border-top border-black">
-            <h2 class="text-center py-5">Contato</h2>
-
-            <div class="container d-flex flex-column align-items-center">
-                <div class="text-center mb-4 pt-3 border-top border-2 border-black w-50">
-                    <h5>Entre em contato conosco:</h3>
-                </div>
-
-                <!-- Formulário de contato -->
-                <form class="w-100 pb-5 bg-black bg-opacity-10 p-4 rounded">
-                    <div class="mb-3">
-                        <label for="exampleInputName" class="form-label">Nome</label>
-                        <input type="text" class="form-control" id="exampleInputName" required>
-                    </div>
-                    <div class="mb-3">
-                        <label for="exampleInputEmail1" class="form-label">Email</label>
-                        <input type="email" class="form-control" id="exampleInputEmail1" aria-describedby="emailHelp" placeholder="seuemail@gmail.com" required>
-                        <div id="emailHelp" class="text-white-50">Nunca compartilharemos seus dados.</div>
-                    </div>
-                    <div class="mb-3 mt-4">
-                        <div class="form-floating">
-                            <textarea class="form-control" placeholder="Leave a comment here" id="floatingTextarea" required></textarea>
-                            <label for="floatingTextarea">Mensagem</label>
-                        </div>
-                    </div>
-                    <button type="submit" class="btn btn-primary w-100 mt-3">Enviar</button>
-                    <!-- Elemento para exibir mensagens de alerta. A mensagem é injetada aqui via JavaScript -->
-                    <div class="fixed-top container mt-2" id="liveAlertPlaceholder"></div>
-                </form>
+            <p class="text-xs text-cream/60 text-center">© 2026 Barbearia Estilo Livre. Todos os direitos reservados.</p>
+            <div class="flex items-center gap-4 text-cream/70">
+                <a href="#servicos" class="hover:text-gold text-xs transition-colors">Serviços</a>
+                <a href="#barbeiros" class="hover:text-gold text-xs transition-colors">Barbeiros</a>
+                <a href="#portfolio" class="hover:text-gold text-xs transition-colors">Galeria</a>
+                <a href="#localizacao" class="hover:text-gold text-xs transition-colors">Contato</a>
             </div>
-        </section>
-    </main>
-
-    <!-- Rodapé da página -->
-    <footer>
-        <div class="bg-black text-center text-white p-3">
-            <p class="mb-0">© 2024 Estilo Livre. Todos os direitos reservados.</p>
         </div>
     </footer>
-    
-    <!-- Scripts JavaScript do Bootstrap 5 e arquivo JS local -->
-    <!-- Inclui todas as funcionalidades do Bootstrap, como o carrossel e o navbar. Deve ser o primeiro script -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" xintegrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
-    <!-- Script JavaScript personalizado (arquivo local) -->
-    <script src="js/script.js"></script>
+
+    <!-- Modal Interativo de Agendamento -->
+    <div id="bookingModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-carbon/90">
+        <div class="bg-carbon border-2 border-gold rounded-3xl max-w-md w-full p-6 sm:p-8 relative text-cream">
+            <button onclick="closeBookingModal()" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-cream/10 hover:bg-cream/20 flex items-center justify-center text-cream/80 hover:text-cream transition-colors">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+
+            <div class="mb-6">
+                <span class="text-gold text-xs font-bold uppercase tracking-widest">Agendamento Rápido</span>
+                <h3 class="font-display text-2xl sm:text-3xl font-bold uppercase text-cream mt-1">Garanta seu horário</h3>
+            </div>
+
+            <form id="bookingForm" onsubmit="handleBookingSubmit(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-medium text-cream/75 mb-1.5">Seu Nome</label>
+                    <input type="text" id="clientName" required placeholder="Ex: Carlos Eduardo" class="w-full bg-carbon border border-cream/20 focus:border-gold rounded-xl px-4 py-3 text-sm text-cream outline-none transition-colors">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-medium text-cream/75 mb-1.5">Serviço Desejado</label>
+                    <select id="serviceSelect" class="w-full bg-carbon border border-cream/20 focus:border-gold rounded-xl px-4 py-3 text-sm text-cream outline-none transition-colors">
+                        <option value="Combo Estilo Livre - R$ 75">Combo Estilo Livre (Cabelo + Barba) - R$ 75</option>
+                        <option value="Corte Degradê / Fade - R$ 45">Corte Degradê / Fade - R$ 45</option>
+                        <option value="Barba Terapia - R$ 40">Barba Terapia & Alinhamento - R$ 40</option>
+                        <option value="Freestyle / Pigmentação - R$ 60">Freestyle / Pigmentação - R$ 60</option>
+                        <option value="Platinado / Nevou - R$ 130">Platinado / Nevou Global - R$ 130</option>
+                        <option value="Sobrancelha & Acabamento - R$ 20">Sobrancelha & Acabamento - R$ 20</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-medium text-cream/75 mb-1.5">Barbeiro de Preferência</label>
+                    <select id="barberSelect" class="w-full bg-carbon border border-cream/20 focus:border-gold rounded-xl px-4 py-3 text-sm text-cream outline-none transition-colors">
+                        <option value="Sem preferência">Sem preferência (Primeiro disponível)</option>
+                    </select>
+                </div>
+
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-medium text-cream/75 mb-1.5">Data</label>
+                        <input type="date" id="bookingDate" required class="w-full bg-carbon border border-cream/20 focus:border-gold rounded-xl px-3.5 py-3 text-sm text-cream outline-none transition-colors">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-medium text-cream/75 mb-1.5">Horário</label>
+                        <select id="bookingTime" class="w-full bg-carbon border border-cream/20 focus:border-gold rounded-xl px-3.5 py-3 text-sm text-cream outline-none transition-colors">
+                            <option value="10:00">10:00</option>
+                            <option value="11:30">11:30</option>
+                            <option value="14:00">14:00</option>
+                            <option value="16:30">16:30</option>
+                            <option value="18:00">18:00</option>
+                            <option value="19:15">19:15</option>
+                        </select>
+                    </div>
+                </div>
+
+                <button type="submit" class="w-full bg-gold hover:opacity-90 text-carbon font-bold text-sm py-3.5 rounded-xl transition-opacity mt-2 flex items-center justify-center gap-2">
+                    <i data-lucide="check-circle" class="w-4 h-4"></i>
+                    <span>Confirmar Agendamento</span>
+                </button>
+            </form>
+
+            <!-- Confirmação dentro do Modal -->
+            <div id="bookingSuccess" class="hidden text-center py-4">
+                <div class="w-16 h-16 rounded-full bg-gold/15 text-gold flex items-center justify-center mx-auto mb-4">
+                    <i data-lucide="check-circle-2" class="w-9 h-9"></i>
+                </div>
+                <h4 class="font-display text-2xl font-bold uppercase text-cream">Horário Pré-Reservado!</h4>
+                <p id="summaryText" class="text-sm text-cream/75 mt-2 leading-relaxed"></p>
+                <button onclick="closeBookingModal()" class="mt-6 w-full bg-cream/10 hover:bg-cream/20 text-cream font-semibold text-sm py-3 rounded-xl transition-colors">
+                    Concluir
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript Separado -->
+    <script src="/js/script.js"></script>
 </body>
 </html>

@@ -1,13 +1,21 @@
-body {
-    background-color: #5e2a09 !important;
-    font-family: 'Times New Roman', Times, serif;
+/* Textura Sutil de Couro Escuro (Preto Carvão #0C0C0E) */
+.bg-texture-leather {
+background-color: #0C0C0E;
+background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 40 40'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='40' height='40' filter='url(%23n)' opacity='0.06'/%3E%3C/svg%3E");
 }
 
-.img-filter {
-    filter: brightness(50%);
+/* Textura Sutil de Mármore Claro (Off-White #F4F3EF e Dourado #C69749) */
+.bg-texture-marble {
+background-color: #F4F3EF;
+background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300' viewBox='0 0 300 300'%3E%3Cpath d='M-20 40 Q 90 10, 160 80 T 320 60 M-10 190 Q 120 140, 210 220 T 330 180 M40 -10 Q 110 110, 60 210 T 130 320' fill='none' stroke='%23C69749' stroke-width='1.2' opacity='0.14'/%3E%3Cpath d='M250 -10 Q 180 90, 240 180 T 190 310' fill='none' stroke='%230C0C0E' stroke-width='0.8' opacity='0.06'/%3E%3C/svg%3E");
 }
 
-.card:hover .card-img {
-    filter: sepia(100%) brightness(30%);
-    cursor: pointer;
+/* Esconde a barra de rolagem horizontal do carrossel mantendo o scroll funcional */
+.no-scrollbar {
+scrollbar-width: none;
+-ms-overflow-style: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+display: none;
 }
